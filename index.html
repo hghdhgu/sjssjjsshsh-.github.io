@@ -117,11 +117,13 @@ function fbDb(){firebase.initializeApp(FB_CFG);const f=firebase.firestore();
 </script>
 <script>
 const $=id=>document.getElementById(id);
-const ADMIN_CODE="mg-admin-7421";/* غيّر الكود ده لأي كلمة سرّ بتاعتك */
+const ADMIN_HASH="22c4740e3c909b230f1ab3717ab96b02efc7997512924b2cc8ee8af5a6a0fb80";
+function isAdmin(){try{return localStorage.getItem("adm")==="1"}catch(e){return false}}
+async function admCheck(){try{const q=new URLSearchParams(location.search).get("admin");if(q==="off"){localStorage.removeItem("adm");return}if(!q)return;const d=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(q));const x=[...new Uint8Array(d)].map(b=>b.toString(16).padStart(2,"0")).join("");if(x===ADMIN_HASH){localStorage.setItem("adm","1");try{renderLB()}catch(e){}}}catch(e){}}
+admCheck();
 function curGrp(){try{const g=new URLSearchParams(location.search).get("g");if(g&&g.trim())localStorage.setItem("grp",g.trim().slice(0,30));return localStorage.getItem("grp")||""}catch(e){return ""}}
 function grpTag(){try{if(typeof me!=="undefined"&&me){const g=curGrp();if(g)me.grp=g}}catch(e){}}
 curGrp();
-function isAdmin(){try{const q=new URLSearchParams(location.search).get("admin");if(q==="off")localStorage.removeItem("adm");else if(q&&q===ADMIN_CODE)localStorage.setItem("adm","1");return localStorage.getItem("adm")==="1"}catch(e){return false}}
 ["error","unhandledrejection"].forEach(n=>addEventListener(n,e=>{try{const b=$("er");b.textContent="⚠ "+((e.reason&&e.reason.message)||e.message||"error");b.classList.remove("hide")}catch(x){}}));
 const NT=[28,16,24,21,28,16,16,13,6,6,4,4,5,3,6,4,3,1,13,5,5,3,5,1,1,1,22];
 const OT=[50,40,27,36,34,24,21,4,31,24,22,25,29,36,10,13,10,42,150,31,12,8,66,52,5,48,12,14,3,9,1,4,7,3,3,3,2,14,4];
@@ -383,7 +385,7 @@ function renderAdmin(){
   '<div style="color:var(--mut);font-size:.82rem">جديد '+(p.nt||0)+'/'+(typeof TOT!=="undefined"?TOT.nt:"")+' · قديم '+(p.ot||0)+'/'+(typeof TOT!=="undefined"?TOT.ot:"")+' · 🔥 '+(p.streak||0)+' · آخر نشاط: '+admEsc(admLast(p))+'</div></div>'+
   '<b style="white-space:nowrap">'+(p.points||0)+' نقطة</b></div>').join("");
 }
-renderAdmin();setInterval(renderAdmin,2500);
+renderAdmin();setInterval(renderAdmin,1000);
 </script>
 </body>
 </html>
