@@ -117,6 +117,11 @@ function fbDb(){firebase.initializeApp(FB_CFG);const f=firebase.firestore();
 </script>
 <script>
 const $=id=>document.getElementById(id);
+const ADMIN_CODE="mg-admin-7421";/* غيّر الكود ده لأي كلمة سرّ بتاعتك */
+function curGrp(){try{const g=new URLSearchParams(location.search).get("g");if(g&&g.trim())localStorage.setItem("grp",g.trim().slice(0,30));return localStorage.getItem("grp")||""}catch(e){return ""}}
+function grpTag(){try{if(typeof me!=="undefined"&&me){const g=curGrp();if(g)me.grp=g}}catch(e){}}
+curGrp();
+function isAdmin(){try{const q=new URLSearchParams(location.search).get("admin");if(q==="off")localStorage.removeItem("adm");else if(q&&q===ADMIN_CODE)localStorage.setItem("adm","1");return localStorage.getItem("adm")==="1"}catch(e){return false}}
 ["error","unhandledrejection"].forEach(n=>addEventListener(n,e=>{try{const b=$("er");b.textContent="⚠ "+((e.reason&&e.reason.message)||e.message||"error");b.classList.remove("hide")}catch(x){}}));
 const NT=[28,16,24,21,28,16,16,13,6,6,4,4,5,3,6,4,3,1,13,5,5,3,5,1,1,1,22];
 const OT=[50,40,27,36,34,24,21,4,31,24,22,25,29,36,10,13,10,42,150,31,12,8,66,52,5,48,12,14,3,9,1,4,7,3,3,3,2,14,4];
@@ -208,7 +213,7 @@ const norm=s=>String(s||"").normalize("NFKC").replace(/[\u064B-\u065F\u0670\u064
 const hid=s=>"n"+[...new TextEncoder().encode(norm(s))].map(b=>b.toString(16).padStart(2,"0")).join("");
 const cleanName=s=>String(s||"").replace(/\s+/g," ").trim().slice(0,30);
 const devId=()=>{try{let v=localStorage.getItem("oid");if(!v){v=Math.random().toString(36).slice(2)+Date.now().toString(36);localStorage.setItem("oid",v)}return "d"+v}catch(e){return "d"+Math.random().toString(36).slice(2)}};
-function save(skip){calc();me.owner=owner;render();try{localStorage.setItem("me_"+uid,JSON.stringify(me))}catch(e){}if(!skip)pushDb()}
+function save(skip){calc();me.owner=owner;grpTag();render();try{localStorage.setItem("me_"+uid,JSON.stringify(me))}catch(e){}if(!skip)pushDb()}
 let wr=false,dirty=false;
 function pushDb(){if(!db||!me)return;if(wr){dirty=true;return}wr=true;const id=uid,o=JSON.parse(JSON.stringify(me));
  db.doc("players/"+id).set(o).then(()=>{if(saveErr){saveErr=false;render()}}).catch(()=>{if(!saveErr){saveErr=true;render()}}).then(()=>{wr=false;if(dirty){dirty=false;pushDb()}})}
@@ -235,7 +240,7 @@ async function login(name,photo,auto){
   let fresh=false;
   if(db&&(!d||!d.owner)){const c=await claim(key);if(c=="taken"){loginFail(t("taken"),auto);return}if(c=="busy"){loginFail("حاول تاني كمان ثانية",auto);return}fresh=true}
   if(!d){try{const x=JSON.parse(localStorage.getItem("me_"+key)||"null");if(x&&(!x.owner||x.owner===owner))d=x}catch(e){}}
-  uid=key;me=d||{name,photo:"",log:{},nt:0,ot:0,points:0,streak:0};me.name=me.name||name;if(photo)me.photo=photo;me.owner=owner;me.log=me.log||{};mig();mig2();me.nt=Math.min(me.nt||0,TOT.nt);me.ot=Math.min(me.ot||0,TOT.ot);logged=true;lerr="";
+  uid=key;me=d||{name,photo:"",log:{},nt:0,ot:0,points:0,streak:0};me.name=me.name||name;if(photo)me.photo=photo;me.owner=owner;grpTag();me.log=me.log||{};mig();mig2();me.nt=Math.min(me.nt||0,TOT.nt);me.ot=Math.min(me.ot||0,TOT.ot);logged=true;lerr="";
   try{localStorage.setItem("nm",me.name)}catch(e){}
   busy=false;save(inDb&&!fresh);
  }catch(e){loginFail("حصلت مشكلة، جرّب تاني",auto)}}
@@ -253,7 +258,7 @@ const pfPhoto=()=>{$("pfp").innerHTML=me.photo?`<img src="${esc(me.photo)}">`:es
 function openPf(){if(!me)return;const d0=$("pfd");d0.textContent="حذف الحساب";d0.dataset.s="";$("pfn").value=me.name;$("pfe").textContent="";pfPhoto();$("pf").classList.remove("hide")}
 function setLang(){document.documentElement.lang="ar";document.documentElement.dir="rtl";document.body.className="";document.title=t("appT");
   $("v1").innerHTML=esc(t("v1"))+`<span class="ref">${t("r1")}</span>`;$("v2").innerHTML=esc(t("v2"))+`<span class="ref">${t("r2")}</span>`;$("ct").textContent=t("church")}
-function renderLB(){const E=$("lbx");if(!E||!me)return;const so=[...all.filter(p=>p.id!=uid&&!(owner&&p.owner===owner)),{id:uid,...me}].sort((a,b)=>(b.points||0)-(a.points||0)),rk=so.findIndex(p=>p.id==uid)+1,ld=so[0];
+function renderLB(){const E=$("lbx");if(!E)return;if(!isAdmin()){E.classList.add("hide");E.innerHTML="";return}if(!me)return;E.classList.remove("hide");const so=[...all.filter(p=>p.id!=uid&&!(owner&&p.owner===owner)),{id:uid,...me}].sort((a,b)=>(b.points||0)-(a.points||0)),rk=so.findIndex(p=>p.id==uid)+1,ld=so[0];
  E.innerHTML=`<h2>${t("lb")} — ${t("rk")}: ${rk}</h2>${so.slice(0,20).map((p,i)=>`<div class="row ${p.id==uid?"me":""}"><span>${i+1}</span>${avatar(p,36)}<span style="flex:1">${esc(p.name)}</span><span>${FLAME} ${p.streak||0}</span><b>${p.points||0} ${t("pp")}</b></div>`).join("")}<p class="mut">${ld.id!=uid?t("gap")+" "+((ld.points||0)-me.points)+" "+t("pp"):t("lead")}</p>${db||!dbDone?"":`<p class="mut">${t("nodb")}</p>`}`}
 function toggle(k){const d=day();if(PR.includes(k))d[k]=d[k]?0:1;
  else if(d[k]>0){const m=rdm(k);if(d["t"+k])delete m[IDX];(d["xs"+k]||[]).forEach(x=>delete m[x]);delete d["xs"+k];d[k]=0;delete d["t"+k];delete d["l"+k];recount()}
@@ -298,7 +303,7 @@ const rd=k=>{const done=td[k]>0,c=dayCh(k,IDX),lb=dl(k,IDX);return row(k,(k=="nt
   <div class="two"><select id="bnt">${bo("nt")}</select><input id="cnt" type="number" min="1" inputmode="numeric" placeholder="${t("chap")}"></div><button data-set="nt" style="width:100%;margin:4px 0 12px">${t("set")} — ${t("nt")}</button>
   <div class="two"><select id="bot">${bo("ot")}</select><input id="cot" type="number" min="1" inputmode="numeric" placeholder="${t("chap")}"></div><button data-set="ot" style="width:100%;margin-top:4px">${t("set")} — ${t("ot")}</button><p class="mut" id="xm">${esc(xm)}</p></div>
   <details class="card" id="dtl" ${openDet?"open":""}><summary><b>🏆 تفاصيل التحدي</b></summary><div class="mut">${t("full")}</div>${cb("nt",P.rN,P.dn)}${cb("ot",P.rO,P.dO)}<p class="mut" style="margin:14px 0 4px">${aft}</p><p style="margin:4px 0 0">${both?"":(lastD<=YE?t("okyear"):t("lateyear"))+" ("+dfm(YE)+")"}</p></details>
-  <div class="card" id="lbx"></div>
+  <div class="card hide" id="lbx"></div>
   <div style="text-align:center"><button id="lo">${t("out")}</button></div>`;
  A.querySelectorAll("[data-k]").forEach(e=>e.onclick=()=>toggle(e.dataset.k));A.querySelectorAll("[data-x]").forEach(e=>e.onclick=()=>more(e.dataset.x));A.querySelectorAll("[data-ux]").forEach(e=>e.onclick=()=>unmore(e.dataset.ux));
 A.querySelectorAll("[data-r]").forEach(e=>e.onclick=()=>toggleDay(e.dataset.r,cvd));A.querySelectorAll("[data-go]").forEach(e=>e.onclick=()=>{if(!e.disabled)goDay(+e.dataset.go)});{const c=A.querySelector(".dy.cur"),y=scrollY;if(c){c.scrollIntoView({inline:"center",block:"nearest"});scrollTo(0,y)}}const dt=$("dtl");if(dt)dt.ontoggle=()=>{openDet=dt.open};A.querySelectorAll("[data-m]").forEach(e=>e.onclick=()=>{const[k,n]=e.dataset.m.split(":");catchup(k,+n)});A.querySelectorAll("details.mis").forEach(e=>e.ontoggle=()=>{openMiss[e.dataset.d]=e.open});
@@ -339,6 +344,46 @@ $("pf").onclick=e=>{if(e.target.id=="pf")$("pf").classList.add("hide")};
 $("pfn").onkeydown=e=>{if(e.key=="Enter")$("pfs").click()};
 $("pfs").onclick=async()=>{const r=await rename($("pfn").value);if(r)$("pfe").textContent=r;else $("pf").classList.add("hide")};
 try{const nm=localStorage.getItem("nm");if(nm)login(nm,"",true)}catch(e){}
+</script>
+<script>
+/* لوحة الأدمن: بتظهر ليك بس، بترتب كل اللي دخلوا بالنقط */
+function admEsc(x){return String(x==null?"":x).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function admLast(p){let m="";for(const d in (p.log||{})){const l=p.log[d];if(l&&Object.keys(l).some(k=>l[k]))if(d>m)m=d}return m||"—"}
+let admSig="",admG="*";
+function renderAdmin(){
+ if(!isAdmin())return;
+ let B=document.getElementById("admb"),P=document.getElementById("adm");
+ if(!B){
+  B=document.createElement("button");B.id="admb";B.textContent="👑";
+  B.style.cssText="position:fixed;bottom:14px;left:14px;z-index:60;width:48px;height:48px;border-radius:50%;font-size:1.3rem;padding:0";
+  B.onclick=()=>{P.classList.toggle("hide");admSig="";renderAdmin()};
+  document.body.appendChild(B);
+  P=document.createElement("div");P.id="adm";P.className="hide";
+  P.style.cssText="position:fixed;inset:0;z-index:59;background:var(--bg);color:var(--txt);overflow:auto;padding:16px;padding-top:calc(16px + env(safe-area-inset-top,0px));padding-bottom:80px;direction:rtl";
+  P.addEventListener("click",e=>{const t=e.target.closest("[data-g]");if(t){admG=t.getAttribute("data-g");admSig="";renderAdmin()}});
+  document.body.appendChild(P);
+ }
+ if(P.classList.contains("hide"))return;
+ const NG="بدون مجموعة",gOf=p=>p.grp||NG;
+ const everyone=[...all].filter(p=>p.name);
+ const gs={};everyone.forEach(p=>{const g=gOf(p);(gs[g]=gs[g]||{n:0,pts:0});gs[g].n++;gs[g].pts+=(p.points||0)});
+ const names=Object.keys(gs).sort((x,y)=>gs[y].pts-gs[x].pts);
+ if(admG!=="*"&&!gs[admG])admG="*";
+ const so=everyone.filter(p=>admG==="*"||gOf(p)===admG).sort((a,b)=>(b.points||0)-(a.points||0)||(b.streak||0)-(a.streak||0));
+ const sig=admG+JSON.stringify(so.map(p=>[p.id,p.points,p.streak,p.nt,p.ot,p.grp]))+JSON.stringify(gs);
+ if(sig===admSig)return;admSig=sig;
+ const med=["🥇","🥈","🥉"];
+ const chip=(k,label)=>'<button data-g="'+admEsc(k)+'" style="margin:0 0 6px 6px;padding:6px 12px;border-radius:18px;'+(admG===k?'background:var(--ac);color:#fff;':'')+'">'+admEsc(label)+'</button>';
+ const chips=chip("*","الكل ("+everyone.length+")")+names.map(g=>chip(g,g+" ("+gs[g].n+")")).join("");
+ const sum=admG==="*"?'<div style="color:var(--mut);margin-bottom:12px">المجموعات مترتبة بمجموع النقط: '+names.map((g,i)=>admEsc(g)+" "+gs[g].pts).join(" · ")+'</div>':'<div style="color:var(--mut);margin-bottom:12px">مجموع نقط '+admEsc(admG)+': <b>'+gs[admG].pts+'</b> · عدد الناس: '+gs[admG].n+'</div>';
+ P.innerHTML='<h2 style="margin:0 0 8px">👑 المشاركين</h2><div style="margin-bottom:6px">'+chips+'</div>'+sum+
+ so.map((p,i)=>'<div style="display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:10px 12px;margin-bottom:8px">'+
+  '<div style="width:34px;text-align:center;font-weight:900;font-size:'+(i<3?'1.4rem':'1rem')+'">'+(i<3?med[i]:i+1)+'</div>'+
+  '<div style="flex:1;min-width:0"><div style="font-weight:800;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'+admEsc(p.name)+(admG==="*"?' <span style="color:var(--ac2);font-weight:600;font-size:.8rem">· '+admEsc(gOf(p))+'</span>':'')+'</div>'+
+  '<div style="color:var(--mut);font-size:.82rem">جديد '+(p.nt||0)+'/'+(typeof TOT!=="undefined"?TOT.nt:"")+' · قديم '+(p.ot||0)+'/'+(typeof TOT!=="undefined"?TOT.ot:"")+' · 🔥 '+(p.streak||0)+' · آخر نشاط: '+admEsc(admLast(p))+'</div></div>'+
+  '<b style="white-space:nowrap">'+(p.points||0)+' نقطة</b></div>').join("");
+}
+renderAdmin();setInterval(renderAdmin,2500);
 </script>
 </body>
 </html>
