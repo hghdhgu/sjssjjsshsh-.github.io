@@ -118,8 +118,9 @@ function fbDb(){firebase.initializeApp(FB_CFG);const f=firebase.firestore();
 <script>
 const $=id=>document.getElementById(id);
 const ADMIN_HASH="22c4740e3c909b230f1ab3717ab96b02efc7997512924b2cc8ee8af5a6a0fb80";
-function isAdmin(){try{return localStorage.getItem("adm")==="1"}catch(e){return false}}
-async function admCheck(){try{const q=new URLSearchParams(location.search).get("admin");if(q==="off"){localStorage.removeItem("adm");return}if(!q)return;const d=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(q));const x=[...new Uint8Array(d)].map(b=>b.toString(16).padStart(2,"0")).join("");if(x===ADMIN_HASH){localStorage.setItem("adm","1");try{renderLB()}catch(e){}}}catch(e){}}
+let ADM_OK=false;try{localStorage.removeItem("adm")}catch(e){}
+function isAdmin(){return ADM_OK}
+async function admCheck(){try{const q=new URLSearchParams(location.search).get("admin");if(!q)return;const d=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(q));const x=[...new Uint8Array(d)].map(b=>b.toString(16).padStart(2,"0")).join("");if(x===ADMIN_HASH){ADM_OK=true;try{renderLB()}catch(e){}}}catch(e){}}
 admCheck();
 function curGrp(){try{const g=new URLSearchParams(location.search).get("g");if(g&&g.trim())localStorage.setItem("grp",g.trim().slice(0,30));return localStorage.getItem("grp")||""}catch(e){return ""}}
 function grpTag(){try{if(typeof me!=="undefined"&&me){const g=curGrp();if(g)me.grp=g}}catch(e){}}
