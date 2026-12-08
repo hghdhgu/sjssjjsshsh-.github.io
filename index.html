@@ -22,10 +22,12 @@ h2{margin:0 0 8px;color:var(--ac2);font-size:1.1rem}
 .cross:before{left:14px;top:0;width:6px;height:48px}.cross:after{left:0;top:14px;width:34px;height:6px}
 .candle{width:46px;margin:12px auto 2px;position:relative;height:100px}
 .wax{position:absolute;bottom:0;left:11px;width:24px;height:62px;background:linear-gradient(90deg,#e8dcc0,#fff7e3,#d9c9a3);border-radius:4px 4px 3px 3px}
-.flame{position:absolute;left:15px;bottom:60px;width:16px;height:34px;background:radial-gradient(ellipse at 50% 75%,#fff6c8,#ffb629 55%,#ff7b00 80%,transparent);border-radius:50% 50% 50% 50%/65% 65% 35% 35%;transform-origin:50% 100%;animation:fl .18s infinite alternate;box-shadow:0 0 28px 10px #ffa50055}
-@keyframes fl{to{transform:scale(.92,1.08) rotate(-2deg);opacity:.92}}
-@keyframes fire{0%{transform:scale(1) rotate(-4deg)}50%{transform:scale(1.18,1.25) rotate(4deg)}100%{transform:scale(1.05,1.1) rotate(-3deg)}}
-.fire{display:inline-block;transform-origin:50% 90%;animation:fire .55s infinite alternate ease-in-out}
+.flame{position:absolute;left:15px;bottom:60px;width:16px;height:34px;background:radial-gradient(ellipse at 50% 75%,#fff6c8,#ffb629 55%,#ff7b00 80%,transparent);border-radius:50% 50% 50% 50%/65% 65% 35% 35%;transform-origin:50% 100%;animation:fl 3.6s infinite ease-in-out}
+@keyframes fl{0%,100%{transform:skewX(0) scale(1,1);box-shadow:0 0 26px 9px #ffa50050}9%{transform:skewX(-2.5deg) scale(.97,1.05);box-shadow:0 0 30px 11px #ffa50060}21%{transform:skewX(2deg) scale(1.02,.96);box-shadow:0 0 22px 8px #ffa50044}34%{transform:skewX(-1deg) scale(.98,1.07);box-shadow:0 0 32px 12px #ffa50062}48%{transform:skewX(1.5deg) scale(1,1);box-shadow:0 0 26px 9px #ffa50052}57%{transform:skewX(-3.5deg) scale(.96,1.04);box-shadow:0 0 28px 10px #ffa5005a}70%{transform:skewX(2.5deg) scale(1.03,.95);box-shadow:0 0 22px 8px #ffa50046}84%{transform:skewX(-1deg) scale(.99,1.06);box-shadow:0 0 30px 11px #ffa50060}}
+@keyframes fire{0%,100%{transform:scale(1,1);filter:brightness(1)}30%{transform:scale(.98,1.07);filter:brightness(1.12)}55%{transform:scale(1.01,.98);filter:brightness(.97)}78%{transform:scale(.99,1.05);filter:brightness(1.1)}}
+.fire{display:inline-block;transform-origin:50% 100%;animation:fire 1.1s infinite ease-in-out}
+.fire::before{left:62%;animation:ember 1.7s infinite ease-out}
+.fire::after{left:28%;width:2px;height:2px;animation:ember 1.7s infinite ease-out .85s}
 #hd{direction:ltr;position:sticky;top:env(safe-area-inset-top,0px);z-index:4;background:var(--bg);padding:6px 0 2px}
 .hr{display:flex;align-items:center;gap:10px}
 .av{width:46px;height:46px;border-radius:50%;object-fit:cover;background:var(--in);border:2px solid var(--ac);flex:none;display:grid;place-items:center;font-weight:700;overflow:hidden}
@@ -70,14 +72,31 @@ details.card>summary{cursor:pointer}
 .bd.ok{background:#2ea043;border-color:#2ea043;color:#fff}.bd.half{background:#d29922;border-color:#d29922;color:#fff}.bd.miss{background:#e5534b33;border-color:#e5534b;color:#e5534b}
 .nv button.ok{background:#2ea043;border-color:#2ea043;color:#fff}.nv button.half{background:#d29922;border-color:#d29922;color:#fff}.nv button.miss{background:#e5534b33;border-color:#e5534b;color:#e5534b}
 .task.dr.on{background:#2ea04328;border-color:#2ea043}.task.dr.ms{border-color:#e5534b88;background:#e5534b14}
+.mk{font-weight:400;font-size:.72rem;color:var(--txt);opacity:.35;letter-spacing:.04em}
+.lgw{position:relative;flex:none;width:48px;height:48px;display:block}
+.rg{position:absolute;inset:0;border-radius:50%;border:2px solid var(--ac);opacity:0;pointer-events:none;display:block;animation:rg 4s ease-out infinite}
+.rg:nth-of-type(n+2){display:none}
+@keyframes rg{0%{transform:scale(1);opacity:.55}30%{transform:scale(1.7);opacity:0}100%{transform:scale(1.7);opacity:0}}
+body{overflow-x:clip}
+@media (prefers-reduced-motion:reduce){.rg{animation:none;opacity:0}.fl2 g{animation:none!important}}
+#abt{white-space:pre-line;line-height:2}#abt::first-line{font-weight:800}
+.fl2 g{transform-box:fill-box;transform-origin:50% 100%}
+.fl2 .f1{animation:fw1 1.2s ease-in-out infinite alternate}
+.fl2 .f2{animation:fw2 .9s ease-in-out infinite alternate}
+.fl2 .f3{animation:fw3 .7s ease-in-out infinite alternate}
+@keyframes fw1{0%{transform:rotate(-5deg) skewX(4deg) scaleY(.98)}100%{transform:rotate(5deg) skewX(-4deg) scaleY(1.05)}}
+@keyframes fw2{0%{transform:rotate(5deg) skewX(-5deg) scaleY(1.03)}100%{transform:rotate(-6deg) skewX(5deg) scaleY(.97)}}
+@keyframes fw3{0%{transform:rotate(-6deg) skewX(5deg) scaleY(.97)}100%{transform:rotate(6deg) skewX(-5deg) scaleY(1.06)}}
+.fl2{width:1.15em;height:1.3em;vertical-align:-.25em;overflow:visible;filter:drop-shadow(0 0 3px #ff7b0066)}
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="fg1" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#ff3d00"/><stop offset="1" stop-color="#ff9a2e"/></linearGradient><linearGradient id="fg2" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#ff9a2e"/><stop offset="1" stop-color="#ffd23f"/></linearGradient><linearGradient id="fg3" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#ffd23f"/><stop offset="1" stop-color="#fff3a0"/></linearGradient></defs></svg>
 <button class="fab" id="thm">🌓</button>
 <div id="ab" class="hide"><div class="abc"><div class="lgp"></div><p id="abt" style="margin-bottom:0"></p><div class="abm" id="abm"></div></div></div>
 <div id="pf" class="hide"><div class="abc" style="width:min(340px,100%)"><label class="pick" id="pfp"></label><input id="pff" type="file" accept="image/*" class="hide"><div class="mut">اسمك</div><input id="pfn" maxlength="30" style="text-align:center"><p class="err" id="pfe"></p><div class="two"><button id="pfr" style="background:var(--in);color:var(--txt)">إزالة الصورة</button><button id="pft" style="background:var(--in);color:var(--txt)">🌓 داكن / فاتح</button></div><div class="two" style="margin-top:8px"><button id="pfs">حفظ</button><button id="pfc" style="background:var(--in);color:var(--txt)">إغلاق</button></div><button id="pfd" style="margin-top:14px;width:100%;background:none;color:#e5534b;border:1px solid #e5534b">حذف الحساب</button></div></div>
 <div class="wrap">
-  <div class="tb"><div class="ch"><span id="ct"></span></div><button class="logo" id="lg" aria-label="about"></button></div>
+  <div class="tb"><div class="ch"><span id="ct"></span></div><span class="lgw" id="lgw"><button class="logo" id="lg" aria-label="about"></button><i class="rg"></i><i class="rg"></i><i class="rg"></i></span></div>
   <div id="er" class="hide" style="color:#ff8a8a;font-size:.8rem;text-align:center"></div>
   <div id="hd" class="hide"></div>
   <div class="card hide" id="vc"><div class="cross"></div>
@@ -150,9 +169,9 @@ en:{appT:"Prayer & Bible Challenge 2027",
  ahead:"You are ahead of plan by",behind:"You are behind plan by",ontrack:"You are exactly on track 👏",
  mine:"Read on your own? Log it here",lap:"Round",chap:"Last chapter",set:"Save",note:"The plan adjusts automatically: what you read is deducted and tomorrow starts after it.",
  lb:"Leaderboard",rk:"My rank",gap:"Gap to first place:",lead:"You are in first place! 🏆",pp:"pts",nodb:"Saved on this device only (leaderboard unavailable).",lapn:["Round 1","Round 2"]}};
-Object.assign(T.ar,{church:"كنيسة الشهيد العظيم مارجرجس بالحرفيين",rate_nt:"٢ اصحاح في اليوم",rate_ot:"٢ في اليوم، وبعد ما الجديد يخلص ٣",okyear:"✓ بالمعدل ده هتخلص الاتنين قبل نهاية السنة",lateyear:"⚠ محتاج تزود شوية عشان تخلص قبل نهاية السنة",about:"هذا الموقع تم تصميمه بواسطة أبناء كنيسة مارجرجس بالحرفيين، وتحت إشراف الخدام في الكنيسة والآباء الكهنة.",agp:"صلاة الأجبية",bib:"الإنجيل",login:"ادخل",nmph:"اكتب اسمك",saved:"اسمك هو حسابك: بتدخل بيه وبتتسجل نقطك بيه، ولو دخلت بنفس الاسم تاني هتلاقي نقطك ومكانك في الإنجيل.",loc:"الحفظ على الجهاز ده بس دلوقتي (الترتيب مش شغال).",serr:"الحفظ المشترك مش شغال معاك دلوقتي (ممكن تحتاج صلاحية مساهم)، بياناتك محفوظة على جهازك بس."});
+Object.assign(T.ar,{church:"كنيسة الشهيد العظيم مارجرجس بالحرفيين",rate_nt:"٢ اصحاح في اليوم",rate_ot:"٢ في اليوم، وبعد ما الجديد يخلص ٣",okyear:"✓ بالمعدل ده هتخلص الاتنين قبل نهاية السنة",lateyear:"⚠ محتاج تزود شوية عشان تخلص قبل نهاية السنة",about:"تحت رعاية أسقفنا / الأنبا مكسيموس\nوبإشراف آبائنا الكهنة:\nالقمص : دانيال — القس : أنطونيوس\nالقس : بيشوي — القس : يوسف\nالقس : جرجس — القس : موسى\nوخدام الكنيسة\nتم بواسطة أبناء كنيسة مارجرجس بالحرفيين",agp:"صلاة الأجبية",bib:"الإنجيل",login:"ادخل",nmph:"اكتب اسمك",saved:"اسمك هو حسابك: بتدخل بيه وبتتسجل نقطك بيه، ولو دخلت بنفس الاسم تاني هتلاقي نقطك ومكانك في الإنجيل.",loc:"الحفظ على الجهاز ده بس دلوقتي (الترتيب مش شغال).",serr:"الحفظ المشترك مش شغال معاك دلوقتي (ممكن تحتاج صلاحية مساهم)، بياناتك محفوظة على جهازك بس."});
 Object.assign(T.ar,{taken:"الاسم ده مستخدم قبل كده، اختار اسم تاني",saved:"اسمك هو حسابك، وكل اسم له صاحب واحد بس. لما تفتح بنفس حسابك تاني هتلاقي نقطك ومكانك في الإنجيل.",note:"اختار السفر واكتب رقم الاصحاح اللي قريته: اليوم اللي فيه الاصحاح ده بس بيتعلّم إنه اتقرا. القراية دي مش بتتحسب نقط، النقط بس لما تعلّم المهمة."});
-Object.assign(T.en,{church:"St. George Church – El-Harafiyeen",rate_nt:"2 chapters a day",rate_ot:"2 a day, then 3 once the New Testament is done",okyear:"✓ At this pace you finish both before the year ends",lateyear:"⚠ Read a little more to finish before the year ends",about:"This site was designed by the sons and daughters of St. George Church in El-Harafiyeen, under the supervision of the church servants and priests.",agp:"Agpeya Prayers",bib:"Holy Bible",login:"Enter",nmph:"Type your name",saved:"Your name is your account: your points are saved under it, and entering the same name again brings them back.",loc:"Saved on this device only for now (leaderboard unavailable).",serr:"Shared saving isn't working for you right now (you may need contributor access); your data is saved on this device only."});
+Object.assign(T.en,{church:"St. George Church – El-Harafiyeen",rate_nt:"2 chapters a day",rate_ot:"2 a day, then 3 once the New Testament is done",okyear:"✓ At this pace you finish both before the year ends",lateyear:"⚠ Read a little more to finish before the year ends",about:"Under the patronage of our Bishop, Anba Maximos\nWith the supervision of our priests:\nHegumen Daniel — Fr. Antonios\nFr. Bishoy — Fr. Yousef\nFr. Girgis — Fr. Mousa\nand the church servants\nMade by the sons and daughters of St. George Church in El-Harafiyeen",agp:"Agpeya Prayers",bib:"Holy Bible",login:"Enter",nmph:"Type your name",saved:"Your name is your account: your points are saved under it, and entering the same name again brings them back.",loc:"Saved on this device only for now (leaderboard unavailable).",serr:"Shared saving isn't working for you right now (you may need contributor access); your data is saved on this device only."});
 let tmpPh="",saveErr=false;
 let L="ar",db=null,uid="local",owner="",me=null,all=[],init=false,logged=false,dbDone=false,autoDone=false,busy=false,lerr="",xmsg="";
 const t=k=>T[L][k];
@@ -183,7 +202,8 @@ function strk(ds){let s=0,d=new Date();if(!ds.has(dkey(d)))d.setDate(d.getDate()
 function calc(){let pts=0,a=new Set(),p=new Set(),r=new Set();for(const d in me.log){const l=me.log[d];let n=0,np=0,nr=0;PR.forEach(x=>{if(l[x]){n++;np++}});["nt","ot"].forEach(k=>{if(l[k]>0){n++;nr++}});pts+=n*PP+(n==4?BONUS:0);if(n)a.add(d);if(np)p.add(d);if(nr)r.add(d)}
  me.points=pts;me.streak=strk(a);me.sp=strk(p);me.sr=strk(r)}
 function mig(){for(const d in me.log){const l=me.log[d];if(l.m!==undefined){l.pb=l.m;delete l.m}if(l.s!==undefined){l.pn=l.s;delete l.s}["nt","ot"].forEach(k=>{if(l["a"+k]!==undefined){l["r"+k]=(l["r"+k]||0)+l["a"+k];delete l["a"+k]}})}}
-const MK=`<svg viewBox="0 0 135 40" fill="none" stroke="var(--ac)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 32V8L16 22L27 8V32M36 32L46 8L56 32M40 24H52M66 32V8H76Q84 8 84 15Q84 22 76 22H66M76 22L85 32M95 8V32M107 8L95 21L108 32M120 10V30M113 16H127"/></svg>`;
+const FLAME=`<svg class="fl2" viewBox="0 0 28 32" aria-hidden="true"><g class="f1"><path d="M14 31 C6 31 2 25.5 2.5 19.5 C3 14.5 6.5 12 7 7 C7.2 5.5 7 4.5 6.5 3.5 C10 4.5 12 7 12.5 10 C13.5 7 13 4 14.5 1 C18 4 23.5 9.5 24.5 17 C25.5 25 20.5 31 14 31Z" fill="url(#fg1)"/></g><g class="f2"><path d="M14 30.5 C8.8 30.5 6 27 7 23 C7.8 19.8 10.5 18 11 14.5 C13.5 16 17.5 18.5 19.5 22.5 C21 26.5 18.5 30.5 14 30.5Z" fill="url(#fg2)"/></g><g class="f3"><path d="M14 30.5 C11 30.5 9.5 28.5 10.3 26 C11 24 12.8 23 13.5 21 C15.2 22.5 18 24.5 17.8 27.5 C17.6 29.5 16 30.5 14 30.5Z" fill="url(#fg3)"/></g></svg>`;
+const MK=`<span class="mk">Designed by Eng/Mark ✝</span>`;
 const norm=s=>String(s||"").normalize("NFKC").replace(/[\u064B-\u065F\u0670\u0640]/g,"").replace(/[أإآٱ]/g,"ا").replace(/ى/g,"ي").replace(/ة/g,"ه").replace(/\s+/g," ").trim().toLowerCase();
 const hid=s=>"n"+[...new TextEncoder().encode(norm(s))].map(b=>b.toString(16).padStart(2,"0")).join("");
 const cleanName=s=>String(s||"").replace(/\s+/g," ").trim().slice(0,30);
@@ -234,7 +254,7 @@ function openPf(){if(!me)return;const d0=$("pfd");d0.textContent="حذف الح�
 function setLang(){document.documentElement.lang="ar";document.documentElement.dir="rtl";document.body.className="";document.title=t("appT");
   $("v1").innerHTML=esc(t("v1"))+`<span class="ref">${t("r1")}</span>`;$("v2").innerHTML=esc(t("v2"))+`<span class="ref">${t("r2")}</span>`;$("ct").textContent=t("church")}
 function renderLB(){const E=$("lbx");if(!E||!me)return;const so=[...all.filter(p=>p.id!=uid&&!(owner&&p.owner===owner)),{id:uid,...me}].sort((a,b)=>(b.points||0)-(a.points||0)),rk=so.findIndex(p=>p.id==uid)+1,ld=so[0];
- E.innerHTML=`<h2>${t("lb")} — ${t("rk")}: ${rk}</h2>${so.slice(0,20).map((p,i)=>`<div class="row ${p.id==uid?"me":""}"><span>${i+1}</span>${avatar(p,36)}<span style="flex:1">${esc(p.name)}</span><span>🔥${p.streak||0}</span><b>${p.points||0} ${t("pp")}</b></div>`).join("")}<p class="mut">${ld.id!=uid?t("gap")+" "+((ld.points||0)-me.points)+" "+t("pp"):t("lead")}</p>${db||!dbDone?"":`<p class="mut">${t("nodb")}</p>`}`}
+ E.innerHTML=`<h2>${t("lb")} — ${t("rk")}: ${rk}</h2>${so.slice(0,20).map((p,i)=>`<div class="row ${p.id==uid?"me":""}"><span>${i+1}</span>${avatar(p,36)}<span style="flex:1">${esc(p.name)}</span><span>${FLAME} ${p.streak||0}</span><b>${p.points||0} ${t("pp")}</b></div>`).join("")}<p class="mut">${ld.id!=uid?t("gap")+" "+((ld.points||0)-me.points)+" "+t("pp"):t("lead")}</p>${db||!dbDone?"":`<p class="mut">${t("nodb")}</p>`}`}
 function toggle(k){const d=day();if(PR.includes(k))d[k]=d[k]?0:1;
  else if(d[k]>0){const m=rdm(k);if(d["t"+k])delete m[IDX];(d["xs"+k]||[]).forEach(x=>delete m[x]);delete d["xs"+k];d[k]=0;delete d["t"+k];delete d["l"+k];recount()}
  else{const m=rdm(k);if(dayCh(k,IDX)>0&&!m[IDX]){m[IDX]=1;d["t"+k]=1}d["l"+k]=dl(k,IDX);d[k]=1;recount()}save()}
@@ -252,7 +272,7 @@ function render(){const A=$("app"),H=$("hd");
   $("pk").onclick=()=>$("ff").click();$("ff").onchange=async e=>{const f=e.target.files[0];if(!f)return;tmpPh=await shrink(f);$("pk").innerHTML=tmpPh?`<img src="${tmpPh}">`:"📷"};
   $("fs").onclick=()=>login($("fn").value,tmpPh);$("fn").onkeydown=e=>{if(e.key=="Enter")login($("fn").value,tmpPh)};return}
  const cd=cop(TD),td=day(),P=plan(),S0=TD<START?START:TD,fd=n=>new Date(2027,0,Math.max(n,1)),YE=new Date(2027,11,31),dfm=d=>d.toLocaleDateString("ar-EG",{day:"numeric",month:"long",year:"numeric"});
- H.innerHTML=`<div class="hr">${avatar(me,46)}<span class="chip">⭐ ${me.points}</span><span class="chip"><span class="fire">🔥</span> ${me.sp||0} 🕯️</span><span class="chip"><span class="fire">🔥</span> ${me.sr||0} 📖</span></div><div class="dt"><b>${fmt(TD)}</b><div>${cd.d} ${CM[L][cd.m]} ${cd.y} للشهداء</div></div>`;
+ H.innerHTML=`<div class="hr">${avatar(me,46)}<span class="chip">⭐ ${me.points}</span><span class="chip">${FLAME} ${me.sp||0} 🕯️</span><span class="chip">${FLAME} ${me.sr||0} 📖</span></div><div class="dt"><b>${fmt(TD)}</b><div>${cd.d} ${CM[L][cd.m]} ${cd.y} للشهداء</div></div>`;
  const av=H.querySelector(".av");if(av){av.onclick=openPf;av.title="الملف الشخصي"}
  const row=(k,tt,sub,on)=>`<div class="task ${on?"on":""}" data-k="${k}"><span class="chk">${on?"✓":""}</span><b>${tt}<small>${sub}</small></b></div>`;
 const rd=k=>{const done=td[k]>0,c=dayCh(k,IDX),lb=dl(k,IDX);return row(k,(k=="nt"?"📖 ":"📜 ")+t(k),lb?lb+" ("+c+" "+t("ch")+")":t("none"),done)};
@@ -299,7 +319,8 @@ A.querySelectorAll("[data-set]").forEach(e=>e.onclick=()=>{const k=e.dataset.set
  b.onpointermove=e=>{if(!b.hasPointerCapture(e.pointerId))return;const dx=e.clientX-sx,dy=e.clientY-sy;if(Math.abs(dx)+Math.abs(dy)>6)mv=true;if(mv){b.style.left=Math.max(0,Math.min(innerWidth-42,ox+dx))+"px";b.style.top=Math.max(0,Math.min(innerHeight-42,oy+dy))+"px"}};
  b.onpointerup=()=>{if(!mv)fn()}});
 try{const th=localStorage.getItem("th");if(th)document.documentElement.dataset.theme=th}catch(e){}
-$("lg").onclick=()=>{$("abt").textContent=t("about");$("abm").innerHTML=MK;$("ab").classList.remove("hide")};$("ab").onclick=()=>$("ab").classList.add("hide");
+$("lg").onclick=()=>{try{localStorage.setItem("lgseen","1")}catch(e){}$("lgw").classList.remove("hint");$("abt").textContent=t("about");$("abm").innerHTML=MK;$("ab").classList.remove("hide")};$("ab").onclick=()=>$("ab").classList.add("hide");
+try{if(!localStorage.getItem("lgseen"))$("lgw").classList.add("hint")}catch(e){$("lgw").classList.add("hint")}
 setLang();
 init=true;render();
 $("pfp").onclick=()=>$("pff").click();
